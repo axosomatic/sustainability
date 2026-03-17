@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainability — University of Jordan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── Variables ────────────────────────────────────────── */
+:root {
+  --uj-red:       #8B1A1A;
+  --uj-red-deep:  #5C0F0F;
+  --uj-red-light: #F5E8E8;
+  --uj-red-mid:   #C13030;
+  --gold:         #C9A84C;
+  --gold-light:   #F5EDD4;
+  --cream:        #FAF8F3;
+  --ink:          #1A1410;
+  --ink-mid:      #3D3328;
+  --ink-light:    #7A6E62;
+  --white:        #FFFFFF;
+  --rule:         #E0D5C8;
+  --green:        #1A5C3A;
+  --green-light:  #E8F3EC;
+  --blue:         #1A3D6B;
+  --blue-light:   #E6EFF8;
+  --orange:       #B85C0A;
+  --orange-light: #FDF0E3;
+  --sdg-red:      #E5243B;
+  --sdg-green:    #4C9F38;
+  --sdg-blue:     #26BDE2;
+  --sdg-yellow:   #FCC30B;
+  --sdg-teal:     #3F7E44;
+  --gap:          clamp(2rem, 4vw, 4rem);
+  --max:          1200px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Source Sans 3', system-ui, sans-serif;
+  --font-serif:   'Source Serif 4', Georgia, serif;
+}
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--uj-red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Utility ──────────────────────────────────────────── */
+.container { max-width: var(--max); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.tag {
+  display: inline-block;
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: .2em .7em; border-radius: 2px;
+  background: var(--gold-light); color: var(--uj-red-deep);
+}
+.section-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: .6rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 700; line-height: 1.2; color: var(--ink);
+}
+.section-title span { color: var(--uj-red); }
+.section-intro {
+  font-family: var(--font-serif);
+  font-size: 1.05rem; color: var(--ink-mid);
+  max-width: 680px; margin-top: .8rem;
+}
+.divider {
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, var(--uj-red), var(--gold));
+  margin: 1.2rem 0;
+}
+
+/* ── Navigation Bar ───────────────────────────────────── */
+#site-nav {
+  background: var(--uj-red-deep);
+  padding: .8rem 0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: .75rem;
+  color: var(--white); font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700; white-space: nowrap;
+}
+.nav-logo-mark {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: .85rem;
+  color: var(--uj-red-deep); font-weight: 900;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: rgba(255,255,255,.75);
+  font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+  padding: .4rem .8rem; display: block;
+  transition: color .2s, background .2s;
+  border-radius: 3px;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--white); background: rgba(255,255,255,.12); text-decoration: none;
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+#hero {
+  background: linear-gradient(135deg, var(--uj-red-deep) 0%, var(--uj-red) 55%, #A83232 100%);
+  color: var(--white);
+  padding: clamp(3rem, 7vw, 6rem) 0 0;
+  position: relative; overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,.12) 0%, transparent 70%),
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.015) 40px, rgba(255,255,255,.015) 41px);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 900; line-height: 1.05;
+  margin-bottom: 1.2rem;
+}
+.hero-title em { font-style: normal; color: var(--gold); }
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(.95rem, 1.8vw, 1.15rem);
+  color: rgba(255,255,255,.8);
+  max-width: 560px; line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.hero-badges {
+  display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2.4rem;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px; padding: .35rem .75rem;
+  font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.9);
+}
+.hero-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Hero Metrics Strip */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  background: rgba(0,0,0,.25);
+  border-top: 1px solid rgba(255,255,255,.1);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.hero-metric {
+  padding: 1.4rem 1.5rem;
+  border-right: 1px solid rgba(255,255,255,.08);
+  text-align: center;
+}
+.hero-metric:last-child { border-right: none; }
+.hero-metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+  font-weight: 900; color: var(--gold);
+  line-height: 1; display: block; margin-bottom: .25rem;
+}
+.hero-metric-label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: rgba(255,255,255,.65);
+  display: block;
+}
+.hero-metric-sub {
+  font-size: .68rem; color: rgba(255,255,255,.4); margin-top: .15rem; display: block;
+}
+
+/* ── Section Wrappers ─────────────────────────────────── */
+.section { padding: var(--gap) 0; }
+.section--alt { background: var(--white); }
+.section--dark { background: var(--ink); color: var(--white); }
+
+/* ── SECTION 1: Key Statistics ────────────────────────── */
+#stats {
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+.stat-card {
+  background: var(--white);
+  padding: 1.5rem 1.75rem;
+  position: relative;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.stat-card--students::before { background: var(--uj-red); }
+.stat-card--staff::before    { background: var(--blue); }
+.stat-card--energy::before   { background: var(--sdg-yellow); }
+.stat-card--research::before { background: var(--sdg-green); }
+.stat-card--ghg::before      { background: var(--sdg-teal); }
+.stat-card--campus::before   { background: var(--gold); }
+
+.stat-card-label {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-light); margin-bottom: .5rem;
+}
+.stat-main {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900; color: var(--ink);
+  line-height: 1;
+}
+.stat-detail {
+  font-size: .82rem; color: var(--ink-mid); margin-top: .4rem;
+}
+.stat-bar {
+  height: 6px; background: var(--rule);
+  border-radius: 3px; margin-top: .75rem; overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--uj-red), var(--gold));
+  transition: width 1.5s cubic-bezier(.16,1,.3,1);
+}
+.stat-note {
+  font-size: .72rem; color: var(--ink-light); margin-top: .3rem;
+}
+
+/* Placeholder data notice */
+.data-notice {
+  background: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: .75rem 1rem;
+  font-size: .82rem; color: var(--ink-mid);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: flex-start; gap: .5rem;
+}
+.data-notice strong { color: var(--uj-red); }
+
+/* ── SECTION 2: Vision ────────────────────────────────── */
+#vision {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+.vision-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+.vision-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.75rem;
+  position: relative; overflow: hidden;
+}
+.vision-card::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(ellipse at bottom right, rgba(201,168,76,.15), transparent);
+}
+.vision-card-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1rem;
+}
+.vision-card-icon--vision  { background: var(--uj-red-light); }
+.vision-card-icon--mission { background: var(--blue-light); }
+.vision-card-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .5rem;
+}
+.vision-card-text {
+  font-family: var(--font-serif); font-size: 1rem;
+  line-height: 1.7; color: var(--ink-mid);
+}
+.values-list {
+  display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.5rem;
+}
+.value-pill {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  padding: .3rem .85rem;
+  font-size: .78rem; color: var(--ink-mid);
+}
+
+/* SDG commitment grid */
+.sdg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: .35rem; margin-top: 1.5rem;
+}
+.sdg-pill {
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  font-size: .7rem; font-weight: 700; color: var(--white);
+  cursor: default;
+  transition: transform .15s, box-shadow .15s;
+}
+.sdg-pill:hover { transform: scale(1.12); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+
+/* ── SECTION 3: Strategy & Targets ───────────────────── */
+#strategy {
+  background: var(--ink);
+  color: var(--white);
+}
+.targets-table {
+  width: 100%; border-collapse: collapse;
+  margin-top: 2rem; font-size: .9rem;
+}
+.targets-table th {
+  background: rgba(255,255,255,.08);
+  padding: .8rem 1rem;
+  text-align: left; font-size: .7rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 2px solid rgba(201,168,76,.3);
+}
+.targets-table td {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  color: rgba(255,255,255,.85);
+  vertical-align: top;
+}
+.targets-table tr:last-child td { border-bottom: none; }
+.targets-table tr:hover td { background: rgba(255,255,255,.03); }
+.target-area { font-weight: 600; color: var(--white); }
+.target-baseline {
+  font-size: .8rem; color: rgba(255,255,255,.5);
+  display: block; margin-top: .2rem;
+}
+.target-2030, .target-2050 {
+  font-weight: 700;
+}
+.net-zero-box {
+  background: linear-gradient(135deg, var(--uj-red-deep), var(--uj-red));
+  border: 1px solid rgba(201,168,76,.3);
+  border-radius: 8px; padding: 1.75rem 2rem;
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 1.25rem; align-items: center;
+  margin-top: 2rem;
+}
+.net-zero-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(201,168,76,.2);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+}
+.net-zero-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--gold); margin-bottom: .3rem;
+}
+.net-zero-text { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+.net-zero-citation {
+  font-size: .75rem; color: rgba(255,255,255,.4); margin-top: .4rem;
+}
+.net-zero-citation a { color: rgba(201,168,76,.7); }
+
+/* ── SECTION 4: Sustainability in Education ───────────── */
+#education {
+  background: var(--white);
+}
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem; margin-top: 2rem;
+}
+.edu-card {
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.5rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.edu-card:hover {
+  border-color: var(--uj-red);
+  box-shadow: 0 4px 16px rgba(139,26,26,.08);
+}
+.edu-card-icon { font-size: 1.6rem; margin-bottom: .75rem; }
+.edu-card-title { font-weight: 700; color: var(--ink); margin-bottom: .4rem; }
+.edu-card-text { font-size: .85rem; color: var(--ink-mid); line-height: 1.6; }
+.edu-card-stat {
+  display: inline-block; margin-top: .6rem;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--uj-red);
+}
+
+/* ── SECTION 5: EDI ───────────────────────────────────── */
+#edi {
+  background: var(--cream);
+}
+.edi-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem; margin-top: 2rem; align-items: start;
+}
+.gender-chart {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.5rem;
+}
+.gender-chart-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-light); margin-bottom: 1.2rem;
+}
+.gender-bar-group { margin-bottom: 1.25rem; }
+.gender-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: .8rem; color: var(--ink-mid); margin-bottom: .4rem;
+}
+.gender-bar-label strong { color: var(--ink); font-weight: 700; }
+.gender-bar-track {
+  height: 10px; background: var(--rule);
+  border-radius: 5px; overflow: hidden;
+  display: flex;
+}
+.gender-bar-female {
+  height: 100%;
+  background: linear-gradient(90deg, var(--uj-red), var(--uj-red-mid));
+  transition: width 1.5s cubic-bezier(.16,1,.3,1);
+}
+.gender-bar-male {
+  height: 100%;
+  background: var(--blue);
+  transition: width 1.5s cubic-bezier(.16,1,.3,1);
+}
+.gender-legend {
+  display: flex; gap: 1.2rem; margin-top: .8rem;
+}
+.gender-legend-item {
+  display: flex; align-items: center; gap: .4rem;
+  font-size: .75rem; color: var(--ink-mid);
+}
+.gender-legend-dot {
+  width: 10px; height: 10px; border-radius: 2px;
+}
+.gender-legend-dot--f { background: var(--uj-red); }
+.gender-legend-dot--m { background: var(--blue); }
+
+.edi-officers {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.officer-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.25rem 1.5rem;
+  display: grid; grid-template-columns: 44px 1fr;
+  gap: 1rem; align-items: center;
+}
+.officer-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; font-weight: 700; color: var(--white);
+  flex-shrink: 0;
+}
+.officer-avatar--coord { background: var(--uj-red); }
+.officer-avatar--edi   { background: var(--blue); }
+.officer-name { font-weight: 700; font-size: .95rem; color: var(--ink); }
+.officer-role { font-size: .78rem; color: var(--ink-mid); margin-top: .1rem; }
+.officer-contact {
+  font-size: .75rem; color: var(--uj-red); margin-top: .35rem;
+  display: flex; gap: 1rem; flex-wrap: wrap;
+}
+.officer-contact a { color: var(--uj-red); }
+
+.edi-policies {
+  margin-top: 1.5rem;
+}
+.policy-link-list { list-style: none; margin-top: .75rem; }
+.policy-link-list li {
+  border-bottom: 1px solid var(--rule);
+}
+.policy-link-list li:last-child { border-bottom: none; }
+.policy-link-list a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .65rem 0;
+  font-size: .86rem; color: var(--ink-mid);
+  transition: color .15s;
+}
+.policy-link-list a:hover { color: var(--uj-red); text-decoration: none; }
+.policy-link-list a::after { content: '↗'; font-size: .75rem; color: var(--ink-light); }
+
+/* ── SECTION 6: Health & Wellbeing ───────────────────── */
+#health {
+  background: var(--white);
+}
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem; margin-top: 2rem;
+}
+.health-card {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.5rem;
+  text-align: center;
+}
+.health-card-icon { font-size: 2rem; margin-bottom: .75rem; }
+.health-card-title { font-weight: 700; color: var(--ink); margin-bottom: .35rem; }
+.health-card-text { font-size: .83rem; color: var(--ink-mid); line-height: 1.6; }
+.health-card-link {
+  display: inline-block; margin-top: .7rem;
+  font-size: .78rem; font-weight: 600; color: var(--uj-red);
+}
+
+/* ── SECTION 7: Research Centres ─────────────────────── */
+#research {
+  background: var(--cream);
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem; margin-top: 2rem;
+}
+.research-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--uj-red);
+  border-radius: 0 8px 8px 0;
+  padding: 1.25rem 1.5rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.research-card:hover {
+  transform: translateX(4px);
+  box-shadow: 4px 4px 16px rgba(0,0,0,.06);
+}
+.research-card-name { font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+.research-card-desc { font-size: .82rem; color: var(--ink-mid); line-height: 1.55; }
+.research-card-sdg {
+  display: flex; gap: .3rem; margin-top: .7rem; flex-wrap: wrap;
+}
+.research-sdg-tag {
+  font-size: .65rem; font-weight: 700; letter-spacing: .05em;
+  padding: .15em .5em; border-radius: 3px;
+  color: var(--white);
+}
+
+/* ── SECTION 8: Campus Initiatives ───────────────────── */
+#campus {
+  background: var(--white);
+}
+.campus-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem; margin-top: 2rem; align-items: start;
+}
+.campus-initiatives { list-style: none; }
+.campus-initiative {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1rem; align-items: start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.campus-initiative:last-child { border-bottom: none; }
+.campus-init-icon {
+  width: 48px; height: 48px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  background: var(--cream);
+}
+.campus-init-title { font-weight: 700; color: var(--ink); margin-bottom: .25rem; }
+.campus-init-text { font-size: .83rem; color: var(--ink-mid); line-height: 1.55; }
+
+.env-kpi-box {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 8px; padding: 1.75rem;
+}
+.env-kpi-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.25rem;
+}
+.env-kpi-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.env-kpi-row:last-child { border-bottom: none; }
+.env-kpi-label { font-size: .83rem; color: rgba(255,255,255,.65); }
+.env-kpi-value {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+  color: var(--gold);
+}
+.env-kpi-sub { font-size: .72rem; color: rgba(255,255,255,.35); display: block; text-align: right; }
+
+/* ── SECTION 9: Governance ────────────────────────────── */
+#governance {
+  background: var(--cream);
+}
+.committee-table-wrap { overflow-x: auto; margin-top: 2rem; }
+.committee-table {
+  width: 100%; border-collapse: collapse; font-size: .86rem;
+}
+.committee-table th {
+  background: var(--uj-red-deep);
+  color: var(--white); padding: .8rem 1rem;
+  text-align: left; font-size: .7rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+}
+.committee-table td {
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-mid);
+  background: var(--white);
+}
+.committee-table tr:hover td { background: var(--uj-red-light); }
+.committee-table .chair td { background: var(--gold-light); font-weight: 600; }
+.committee-table .chair td:first-child { position: relative; padding-left: 1.5rem; }
+.committee-table .chair td:first-child::before {
+  content: '★';
+  position: absolute; left: .5rem; color: var(--gold); font-size: .7rem;
+}
+
+/* Sustainability Office box */
+.office-box {
+  background: linear-gradient(135deg, var(--uj-red-deep), var(--uj-red));
+  color: var(--white);
+  border-radius: 8px; padding: 2rem;
+  margin-top: 2rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.office-box-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--gold); grid-column: 1 / -1;
+  margin-bottom: -.5rem;
+}
+.office-function { }
+.office-function-name { font-weight: 700; font-size: .88rem; margin-bottom: .25rem; }
+.office-function-text { font-size: .8rem; color: rgba(255,255,255,.7); line-height: 1.55; }
+
+/* ── SECTION 10: Policies ─────────────────────────────── */
+#policies {
+  background: var(--white);
+}
+.policies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 2rem;
+}
+.policy-group-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  padding: .5rem .75rem; border-radius: 4px; margin-bottom: .75rem;
+  display: flex; align-items: center; gap: .4rem;
+}
+.policy-group-title--env  { background: var(--green-light); color: var(--green); }
+.policy-group-title--soc  { background: var(--blue-light);  color: var(--blue);  }
+.policy-group-title--gov  { background: var(--gold-light);  color: var(--uj-red-deep); }
+
+.policy-item {
+  display: flex; align-items: flex-start; gap: .6rem;
+  padding: .5rem 0; border-bottom: 1px solid var(--rule);
+}
+.policy-item:last-child { border-bottom: none; }
+.policy-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0; margin-top: .45rem;
+}
+.policy-dot--env  { background: var(--green); }
+.policy-dot--soc  { background: var(--blue); }
+.policy-dot--gov  { background: var(--gold); }
+.policy-item-name { font-size: .83rem; color: var(--ink-mid); line-height: 1.4; }
+.policy-item-name a { color: var(--uj-red); font-weight: 600; }
+.policy-item-sdg {
+  font-size: .68rem; color: var(--ink-light); margin-top: .15rem; display: block;
+}
+
+/* ── SECTION 11: Get Involved ─────────────────────────── */
+#get-involved {
+  background: var(--cream);
+}
+.involve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem; margin-top: 2rem;
+}
+.involve-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 8px; padding: 1.5rem;
+  text-align: center;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.involve-card:hover {
+  border-color: var(--uj-red);
+  box-shadow: 0 6px 20px rgba(139,26,26,.1);
+  transform: translateY(-3px);
+}
+.involve-card-icon { font-size: 2rem; margin-bottom: .75rem; }
+.involve-card-title { font-weight: 700; color: var(--ink); margin-bottom: .4rem; }
+.involve-card-text { font-size: .83rem; color: var(--ink-mid); line-height: 1.55; }
+.involve-card-link {
+  display: inline-block; margin-top: .8rem;
+  font-size: .8rem; font-weight: 700;
+  color: var(--uj-red);
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+.involve-card-link:hover { border-color: var(--uj-red); text-decoration: none; }
+
+/* ── SECTION 12: Reports & News ──────────────────────── */
+#reports {
+  background: var(--white);
+}
+.reports-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem; margin-top: 2rem;
+}
+.report-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem 0; border-bottom: 1px solid var(--rule);
+}
+.report-item:last-child { border-bottom: none; }
+.report-icon {
+  width: 44px; height: 44px; border-radius: 6px;
+  background: var(--uj-red); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700; flex-shrink: 0;
+  text-align: center; line-height: 1.2;
+}
+.report-icon--draft { background: var(--rule); color: var(--ink-light); }
+.report-name { font-weight: 700; font-size: .9rem; color: var(--ink); }
+.report-desc { font-size: .8rem; color: var(--ink-mid); margin-top: .15rem; }
+.report-link {
+  font-size: .78rem; font-weight: 600; color: var(--uj-red); margin-top: .3rem; display: block;
+}
+.report-link--draft { color: var(--ink-light); font-style: italic; }
+
+.rankings-box {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 8px; padding: 1.75rem;
+  position: sticky; top: 80px;
+}
+.rankings-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.ranking-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .65rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.ranking-row:last-child { border-bottom: none; }
+.ranking-name { font-size: .83rem; color: rgba(255,255,255,.7); }
+.ranking-value {
+  font-family: var(--font-display); font-weight: 700; color: var(--gold);
+}
+.ranking-trend { font-size: .72rem; color: rgba(255,255,255,.35); margin-left: .35rem; }
+
+/* ── Contact Footer ───────────────────────────────────── */
+#contact-footer {
+  background: var(--uj-red-deep);
+  color: var(--white); padding: 2.5rem 0;
+  text-align: center;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 700; margin-bottom: .4rem;
+}
+.contact-sub { font-size: .88rem; color: rgba(255,255,255,.65); margin-bottom: 1rem; }
+.contact-link {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px; padding: .5rem 1.2rem;
+  color: var(--white); font-weight: 600; font-size: .88rem;
+  margin: .3rem;
+  transition: background .2s;
+}
+.contact-link:hover { background: rgba(255,255,255,.18); text-decoration: none; }
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.animate-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .vision-layout, .edi-layout, .campus-layout, .reports-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .policies-grid { grid-template-columns: 1fr; }
+  .office-box { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ──────────────────────────────────────────── -->
+<nav id="site-nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">UJ</div>
+      University of Jordan
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#stats">At a Glance</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#strategy">Strategy</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#edi">EDI</a></li>
+      <li><a href="#health">Health</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#campus">Campus</a></li>
+      <li><a href="#governance">Governance</a></li>
+      <li><a href="#policies">Policies</a></li>
+      <li><a href="#reports">Reports</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<header id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">University of Jordan · Amman, Jordan</p>
+    <h1 class="hero-title">
+      Sustainability<br>
+      &amp; <em>Impact</em>
+    </h1>
+    <p class="hero-subtitle">
+      Advancing the United Nations Sustainable Development Goals through
+      education, research, campus operations, and community engagement —
+      serving 40,340 students across 2 campuses, guided by our commitment to Net Zero by 2050.
+    </p>
+    <div class="hero-badges">
+      <span class="hero-badge">
+        <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        Net Zero 2050 Committed
+      </span>
+      <span class="hero-badge">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.5 4.5H14l-3.5 2.5 1.5 4.5L8 10l-4 2.5 1.5-4.5L2 5.5h4.5z"/></svg>
+        16 MW Solar Capacity
+      </span>
+      <span class="hero-badge">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        14 Sustainability Policies
+      </span>
+      <span class="hero-badge">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 100 12A6 6 0 008 2zm0 1.5a4.5 4.5 0 110 9 4.5 4.5 0 010-9z"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        Sustainability Office Est. March 2025
+      </span>
+    </div>
+  </div>
+  <!-- Hero Metrics Strip -->
+  <div class="hero-metrics">
+    <div class="hero-metric">
+      <span class="hero-metric-value">40,340</span>
+      <span class="hero-metric-label">Total Students</span>
+      <span class="hero-metric-sub">25,515 FT · 14,825 PT</span>
+    </div>
+    <div class="hero-metric">
+      <span class="hero-metric-value">6,440</span>
+      <span class="hero-metric-label">Total Employees</span>
+      <span class="hero-metric-sub">2,161 FT Faculty · 2,343 FT Staff</span>
+    </div>
+    <div class="hero-metric">
+      <span class="hero-metric-value">16 MW</span>
+      <span class="hero-metric-label">Solar Capacity</span>
+      <span class="hero-metric-sub">100% Renewable</span>
+    </div>
+    <div class="hero-metric">
+      <span class="hero-metric-value">−52.7%</span>
+      <span class="hero-metric-label">GHG Reduction</span>
+      <span class="hero-metric-sub">vs 2019 baseline</span>
+    </div>
+    <div class="hero-metric">
+      <span class="hero-metric-value">125</span>
+      <span class="hero-metric-label">Campus Buildings</span>
+      <span class="hero-metric-sub">2 campuses · 1,310,000 m²</span>
+    </div>
+    <div class="hero-metric">
+      <span class="hero-metric-value">152,635</span>
+      <span class="hero-metric-label">Trees on Campus</span>
+      <span class="hero-metric-sub">451,455 m² green area</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── §1 Key Statistics ────────────────────────────────────── -->
+<section id="stats" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§1 — At a Glance</span>
+    <h2 class="section-title">Key <span>Statistics</span></h2>
+    <p class="section-intro">Institutional data underpinning UJ's QS Sustainability indicators. All figures are for the current academic year.</p>
+    <div class="divider"></div>
+
+    <div class="data-notice">
+      <span>📋</span>
+      <span><strong>Data placeholders:</strong> GHG emissions data is confirmed from the GHG Inventory Report 2024. Fields marked <em>[insert from Registrar]</em> and <em>[insert from HR]</em> require one-time data requests before publication. These are the highest-impact numbers on this page for QS ranking purposes.</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-card--students">
+        <div class="stat-card-label">Total Enrolled Students</div>
+        <div class="stat-main">40,340</div>
+        <div class="stat-detail">Full-time: 25,515 &nbsp;·&nbsp; Part-time: 14,825 &nbsp;·&nbsp; FTSE: 30,457</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:0%" data-target="100%"></div></div>
+        <div class="stat-note">Source: GHG Inventory Report 2024 · QS Indicator: EQ2 denominator</div>
+      </div>
+
+      <div class="stat-card stat-card--students">
+        <div class="stat-card-label">Students by Gender</div>
+        <div class="stat-main">[XX%] Female</div>
+        <div class="stat-detail">Female: [N] &nbsp;|&nbsp; Male: [N]</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:0%" data-target="54%"></div></div>
+        <div class="stat-note">Source: Registrar · QS Indicator: EQ2</div>
+      </div>
+
+      <div class="stat-card stat-card--staff">
+        <div class="stat-card-label">Total Employees</div>
+        <div class="stat-main">6,440</div>
+        <div class="stat-detail">FT Faculty: 2,161 &nbsp;·&nbsp; PT Faculty: 1,936 &nbsp;·&nbsp; FT Staff: 2,343</div>
+        <div class="stat-note">FTEE: 5,149 · On-site residents: 67 · QS Indicator: EQ3 denominator</div>
+      </div>
+
+      <div class="stat-card stat-card--staff">
+        <div class="stat-card-label">Academic Staff by Gender</div>
+        <div class="stat-main">[XX%] Female</div>
+        <div class="stat-detail">Female: [N] &nbsp;|&nbsp; Male: [N] &nbsp;·&nbsp; Total Faculty: 4,097</div>
+        <div class="stat-note">Source: Human Resources · QS Indicator: EQ3</div>
+      </div>
+
+      <div class="stat-card stat-card--energy">
+        <div class="stat-card-label">Solar Energy Capacity</div>
+        <div class="stat-main">16 MW</div>
+        <div class="stat-detail">Scope 2 emissions = 0 tCO₂e · 100% renewable electricity</div>
+        <div class="stat-note">Commissioned 2022 · QS Indicator: ES2, ES7</div>
+      </div>
+
+      <div class="stat-card stat-card--ghg">
+        <div class="stat-card-label">GHG Emissions — Scope 1+2 (2024)</div>
+        <div class="stat-main">5,796 tCO₂e</div>
+        <div class="stat-detail">Baseline (2019): 12,258 tCO₂e &nbsp;·&nbsp; <strong>52.7% reduction achieved</strong></div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:0%" data-target="53%"></div></div>
+        <div class="stat-note">Source: GHG Inventory Report 2024 · QS Indicator: ES1, ES6</div>
+      </div>
+
+      <div class="stat-card stat-card--campus">
+        <div class="stat-card-label">Campus Area — Total</div>
+        <div class="stat-main">1,310,000 m²</div>
+        <div class="stat-detail">2 campuses · 125 buildings · Gross floor area: 599,639 m²</div>
+        <div class="stat-note">Buildings owned for student housing: 4 · On-site students: 2,519</div>
+      </div>
+
+      <div class="stat-card stat-card--research">
+        <div class="stat-card-label">Green Space &amp; Biodiversity</div>
+        <div class="stat-main">451,455 m²</div>
+        <div class="stat-detail">Green area: 451,455 m² &nbsp;·&nbsp; Trees: 152,635 &nbsp;·&nbsp; Grass: 151,749 m²</div>
+        <div class="stat-note">34.5% of total campus area is green space · QS Indicator: ES11</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §2 Vision & Values ───────────────────────────────────── -->
+<section id="vision" class="section">
+  <div class="container">
+    <span class="section-label">§2 — Vision &amp; Values</span>
+    <h2 class="section-title">Our Sustainability <span>Vision</span></h2>
+    <p class="section-intro">Sustainability is embedded across all areas of university life — from research and teaching to campus operations and community partnerships.</p>
+    <div class="divider"></div>
+
+    <div class="vision-layout">
+      <div>
+        <div class="vision-card">
+          <div class="vision-card-icon vision-card-icon--vision">🎯</div>
+          <div class="vision-card-title">Vision</div>
+          <p class="vision-card-text">To become a leading university in sustainability through innovation, inclusivity, and environmental stewardship.</p>
+        </div>
+        <div class="vision-card" style="margin-top:1rem">
+          <div class="vision-card-icon vision-card-icon--mission">🌱</div>
+          <div class="vision-card-title">Mission</div>
+          <p class="vision-card-text">To drive sustainability across education, research, operations, and community partnerships by embedding sustainable practices and values throughout the University of Jordan.</p>
+        </div>
+        <div style="margin-top:1.5rem">
+          <div class="section-label" style="margin-bottom:.5rem">Our Values</div>
+          <div class="values-list">
+            <span class="value-pill">Diversity</span><span class="value-pill">Honesty</span>
+            <span class="value-pill">Respect</span><span class="value-pill">Fairness</span>
+            <span class="value-pill">Social equity</span><span class="value-pill">Inclusion</span>
+            <span class="value-pill">Environmental responsibility</span>
+            <span class="value-pill">Transparency</span><span class="value-pill">Accountability</span>
+            <span class="value-pill">Innovation</span><span class="value-pill">Collaboration</span>
+            <span class="value-pill">Circular economy</span><span class="value-pill">Ethical governance</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">SDG Commitment</div>
+        <p style="font-size:.88rem;color:var(--ink-mid);margin-bottom:1rem">The University of Jordan is committed to advancing all 17 United Nations Sustainable Development Goals through its education, research, operations, and community engagement.</p>
+        <div class="sdg-grid" id="sdg-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §3 Strategy & Targets ────────────────────────────────── -->
+<section id="strategy" class="section section--dark">
+  <div class="container">
+    <span class="section-label" style="color:var(--gold)">§3 — Strategy &amp; Targets</span>
+    <h2 class="section-title" style="color:var(--white)">Sustainability <span>Strategy</span></h2>
+    <p class="section-intro" style="color:rgba(255,255,255,.7)">Our strategy is structured around clear goals and measurable outcomes aligned with the SDGs, ESG pillars, and the GHG Protocol.</p>
+    <div class="divider"></div>
+
+    <div class="net-zero-box">
+      <div class="net-zero-icon">🌍</div>
+      <div>
+        <div class="net-zero-title">Net Zero by 2050</div>
+        <p class="net-zero-text">The University of Jordan is committed to achieving Net Zero greenhouse gas emissions by 2050, with an interim target of 70% reduction in Scope 1 and Scope 2 emissions by 2030 from the 2019 baseline. This commitment is formalised in the UJ Sustainability Strategy 2025.</p>
+        <p class="net-zero-citation">Baseline year: 2019 &nbsp;·&nbsp; Baseline Scope 1+2: <strong style="color:rgba(255,255,255,.8)">12,258 tCO₂e</strong> &nbsp;·&nbsp; 2024 Scope 1+2: <strong style="color:rgba(255,255,255,.8)">5,796 tCO₂e (−52.7%)</strong> &nbsp;·&nbsp; <a href="/Documents/University%20of%20Jordan%20Sustainability%20Strategy%20and%20Action%20Plans%202025.pdf">View Sustainability Strategy →</a></p>
+      </div>
+    </div>
+
+    <table class="targets-table">
+      <thead>
+        <tr>
+          <th>Focus Area</th>
+          <th>Baseline (2019)</th>
+          <th>Target 2030</th>
+          <th>Target 2050</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="target-area">GHG Emissions (Scope 1+2)</span><span class="target-baseline">12,258 tCO₂e — 2019 baseline</span></td>
+          <td style="color:rgba(255,255,255,.5)">12,258 tCO₂e</td>
+          <td class="target-2030" style="color:#6FCF97">70% reduction<br><span style="font-size:.75rem;font-weight:400;color:rgba(255,255,255,.5)">Currently at −52.7%</span></td>
+          <td class="target-2050" style="color:var(--gold)">Net Zero</td>
+        </tr>
+        <tr>
+          <td><span class="target-area">Renewable Energy</span><span class="target-baseline">16 MW solar, net-metering commissioned</span></td>
+          <td style="color:rgba(255,255,255,.5)">—</td>
+          <td class="target-2030" style="color:#6FCF97">100% maintained</td>
+          <td class="target-2050" style="color:var(--gold)">100% maintained</td>
+        </tr>
+        <tr>
+          <td><span class="target-area">Research Output (SDG-related)</span><span class="target-baseline">[Current baseline — insert from Scopus]</span></td>
+          <td style="color:rgba(255,255,255,.5)">[N] pub./year</td>
+          <td class="target-2030" style="color:#6FCF97">1,500+ pub./year</td>
+          <td class="target-2050" style="color:var(--gold)">2,500+ pub./year</td>
+        </tr>
+        <tr>
+          <td><span class="target-area">Student Sustainability Engagement</span></td>
+          <td style="color:rgba(255,255,255,.5)">—</td>
+          <td class="target-2030" style="color:#6FCF97">90% participation</td>
+          <td class="target-2050" style="color:var(--gold)">100% participation</td>
+        </tr>
+        <tr>
+          <td><span class="target-area">Alumni Sustainable Engagement</span></td>
+          <td style="color:rgba(255,255,255,.5)">—</td>
+          <td class="target-2030" style="color:#6FCF97">70%</td>
+          <td class="target-2050" style="color:var(--gold)">90%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.75rem">
+      Full strategy document: <a href="/Documents/University%20of%20Jordan%20Sustainability%20Strategy%20and%20Action%20Plans%202025.pdf" style="color:rgba(201,168,76,.6)">UJ Sustainability Strategy and Action Plans 2025 →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── §4 Sustainability in Education ──────────────────────── -->
+<section id="education" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§4 — Education</span>
+    <h2 class="section-title">Sustainability in <span>Education</span></h2>
+    <p class="section-intro">Sustainability is integrated across UJ's academic programmes, guided by the Education for Sustainability Policy.</p>
+    <div class="divider"></div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-card-icon">📚</div>
+        <div class="edu-card-title">Sustainability Courses</div>
+        <p class="edu-card-text">Sustainability-content courses offered across Engineering, Science, Agriculture, Business, and Political Science faculties.</p>
+        <span class="edu-card-stat">[N] courses</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-icon">🌿</div>
+        <div class="edu-card-title">Environmental Programmes</div>
+        <p class="edu-card-text">Dedicated programmes including Environmental Engineering, Water Resources Engineering, and Agricultural Sciences.</p>
+        <span class="edu-card-stat">[N] programmes</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-icon">👩‍🎓</div>
+        <div class="edu-card-title">Students Engaged</div>
+        <p class="edu-card-text">Students enrolled in sustainability-related courses or programmes across all faculties in the current academic year.</p>
+        <span class="edu-card-stat">[N] students</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-icon">🎓</div>
+        <div class="edu-card-title">Staff Training</div>
+        <p class="edu-card-text">Mandatory annual sustainability training for all staff, delivered by the Centre for Excellence in Learning and Teaching (CELT).</p>
+        <a href="https://centers.ju.edu.jo/ar/Celt/Lists/CenterDept/Disp_form.aspx?id=14" class="edu-card-stat" style="font-size:.85rem;display:inline-block;margin-top:.5rem">CELT Training →</a>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-icon">📋</div>
+        <div class="edu-card-title">Education for Sustainability Policy</div>
+        <p class="edu-card-text">Integrates sustainability across all academic programmes, aligned with SDG 4 and SDG 13.</p>
+        <a href="/Documents/University%20Education%20for%20Sustainability%20Policy.pdf" class="edu-card-stat" style="font-size:.85rem;display:inline-block;margin-top:.5rem">View Policy →</a>
+      </div>
+      <div class="edu-card">
+        <div class="edu-card-icon">💡</div>
+        <div class="edu-card-title">Student Sustainability Society</div>
+        <p class="edu-card-text">Student-led sustainability club engaging the university community in environmental and social initiatives.</p>
+        <a href="#get-involved" class="edu-card-stat" style="font-size:.85rem;display:inline-block;margin-top:.5rem">Get Involved →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §5 EDI ─────────────────────────────────────────────────── -->
+<section id="edi" class="section">
+  <div class="container">
+    <span class="section-label">§5 — Equality, Diversity &amp; Inclusion</span>
+    <h2 class="section-title">Equality, Diversity <span>&amp; Inclusion</span></h2>
+    <p class="section-intro">UJ is committed to fostering a diverse, equitable, and inclusive university community for all students, staff, and stakeholders.</p>
+    <div class="divider"></div>
+
+    <div class="edi-layout">
+      <div>
+        <div class="gender-chart">
+          <div class="gender-chart-title">Gender Representation</div>
+
+          <div class="gender-bar-group">
+            <div class="gender-bar-label"><span>Students</span> <strong>[XX% F / XX% M — insert from Registrar]</strong></div>
+            <div class="gender-bar-track">
+              <div class="gender-bar-female" style="width:0%" data-target="54%"></div>
+              <div class="gender-bar-male" style="width:0%" data-target="46%"></div>
+            </div>
+          </div>
+
+          <div class="gender-bar-group">
+            <div class="gender-bar-label"><span>Academic Staff</span> <strong>[XX% F / XX% M — insert from HR]</strong></div>
+            <div class="gender-bar-track">
+              <div class="gender-bar-female" style="width:0%" data-target="40%"></div>
+              <div class="gender-bar-male" style="width:0%" data-target="60%"></div>
+            </div>
+          </div>
+
+          <div class="gender-bar-group">
+            <div class="gender-bar-label"><span>Sustainability Committee</span> <strong>50% Female (7/14 members)</strong></div>
+            <div class="gender-bar-track">
+              <div class="gender-bar-female" style="width:50%"></div>
+              <div class="gender-bar-male" style="width:50%"></div>
+            </div>
+          </div>
+
+          <div class="gender-legend">
+            <span class="gender-legend-item"><span class="gender-legend-dot gender-legend-dot--f"></span>Female</span>
+            <span class="gender-legend-item"><span class="gender-legend-dot gender-legend-dot--m"></span>Male</span>
+          </div>
+          <p style="font-size:.72rem;color:var(--ink-light);margin-top:.75rem">QS Indicators EQ2 (Student Gender Ratio) &amp; EQ3 (Faculty Gender Ratio)</p>
+        </div>
+
+        <div class="edi-policies" style="margin-top:1.5rem">
+          <div class="section-label" style="color:var(--blue)">EDI Policies</div>
+          <ul class="policy-link-list">
+            <li><a href="/Documents/University%20Diversity,%20Equity,%20and%20Inclusion%20(DEI)%20Policy.pdf">Diversity, Equity &amp; Inclusion Policy</a></li>
+            <li><a href="/Documents/University%20Persons%20with%20Disabilities%20Policy.pdf">Persons with Disabilities Policy</a></li>
+            <li><a href="/Documents/University%20Anti-Discrimination%20and%20Anti-Harassment%20Policy.pdf">Anti-Discrimination &amp; Anti-Harassment Policy</a></li>
+            <li><a href="/Documents/University%20Human%20Resources%20Sustainability%20Policy.pdf">Human Resources Sustainability Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="edi-officers">
+        <div class="section-label" style="color:var(--blue)">Dedicated Officers</div>
+
+        <div class="officer-card">
+          <div class="officer-avatar officer-avatar--coord">OA</div>
+          <div>
+            <div class="officer-name">Dr. Osamah Ayadi</div>
+            <div class="officer-role">Campus Sustainability Coordinator</div>
+            <div class="officer-contact">
+              <a href="/cdn-cgi/l/email-protection#7817561901191c1138120d561d1c0d561217"><span class="__cf_email__" data-cfemail="c4abeaa5bda5a0ad84aeb1eaa1a0b1eaaeab">[email&#160;protected]</span></a>
+              <span>Ext. 22801</span>
+            </div>
+            <p style="font-size:.78rem;color:var(--ink-light);margin-top:.4rem">Responsible for proposing sustainability best practices, mandatory staff training, and coordination of all campus SDG initiatives.</p>
+          </div>
+        </div>
+
+        <div class="officer-card">
+          <div class="officer-avatar officer-avatar--edi">SM</div>
+          <div>
+            <div class="officer-name">Dr. Shera Mahasneh</div>
+            <div class="officer-role">EDI Officer — Equity, Diversity &amp; Inclusion</div>
+            <div class="officer-contact">
+              <a href="/cdn-cgi/l/email-protection#87f4efe2f5e6a9eae6efe6f4e9e2efc7edf2a9e2e3f2a9ede8"><span class="__cf_email__" data-cfemail="d5a6bdb0a7b4fbb8b4bdb4a6bbb0bd95bfa0fbb0b1a0fbbfba">[email&#160;protected]</span></a>
+              <span>Ext. 26241</span>
+            </div>
+            <p style="font-size:.78rem;color:var(--ink-light);margin-top:.4rem">Responsible for advising on and implementing policies, programmes, and training on diversity, equity, inclusion, and human rights. QS Indicator: EQ5.</p>
+          </div>
+        </div>
+
+        <div style="background:var(--blue-light);border:1px solid #BDD3EC;border-radius:8px;padding:1.25rem">
+          <div class="section-label" style="color:var(--blue)">Center for Women's Studies</div>
+          <p style="font-size:.83rem;color:var(--ink-mid);margin-bottom:.5rem">Dedicated centre conducting research on gender equality, women's rights, and social equity in Jordan and the Arab world.</p>
+          <a href="https://centers.ju.edu.jo/en/wsc" style="font-size:.8rem;font-weight:600;color:var(--blue)">Visit Centre →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §6 Health & Wellbeing ─────────────────────────────────── -->
+<section id="health" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§6 — Health &amp; Wellbeing</span>
+    <h2 class="section-title">Health <span>&amp; Wellbeing</span></h2>
+    <p class="section-intro">UJ Hospital and campus health services provide comprehensive healthcare and wellbeing support for students, staff, and the wider community.</p>
+    <div class="divider"></div>
+
+    <div class="health-grid">
+      <div class="health-card">
+        <div class="health-card-icon">🏥</div>
+        <div class="health-card-title">UJ Hospital</div>
+        <p class="health-card-text">A full-service teaching hospital providing primary and specialist healthcare to students, staff, and the public. Services include internal medicine, surgery, paediatrics, and specialist clinics.</p>
+        <a href="https://hospital.ju.edu.jo" class="health-card-link">hospital.ju.edu.jo →</a>
+      </div>
+      <div class="health-card">
+        <div class="health-card-icon">🧠</div>
+        <div class="health-card-title">Student Mental Health</div>
+        <p class="health-card-text">Counselling and psychological support services available to all enrolled students. Confidential one-to-one support and group programmes.</p>
+        <a href="https://www.ju.edu.jo" class="health-card-link">Student Support →</a>
+      </div>
+      <div class="health-card">
+        <div class="health-card-icon">⚕️</div>
+        <div class="health-card-title">Public Health Institute</div>
+        <p class="health-card-text">Research and outreach on public health challenges in Jordan, including communicable diseases, nutrition, and community health education.</p>
+        <a href="https://phi.ju.edu.jo/" class="health-card-link">Visit PHI →</a>
+      </div>
+      <div class="health-card">
+        <div class="health-card-icon">🔬</div>
+        <div class="health-card-title">Infectious Disease &amp; Vaccine Center</div>
+        <p class="health-card-text">Applied research on vaccines and infectious disease prevention. National and regional contribution to disease surveillance and response.</p>
+        <a href="https://centers.ju.edu.jo/en/idvc" class="health-card-link">Visit IDVC →</a>
+      </div>
+      <div class="health-card">
+        <div class="health-card-icon">🏃</div>
+        <div class="health-card-title">Sports &amp; Recreation</div>
+        <p class="health-card-text">Campus sports facilities open to students and staff. Promoting physical health and wellbeing as part of a holistic university experience.</p>
+        <a href="https://www.ju.edu.jo" class="health-card-link">Facilities →</a>
+      </div>
+      <div class="health-card">
+        <div class="health-card-icon">🌡️</div>
+        <div class="health-card-title">Cell Therapy Center</div>
+        <p class="health-card-text">Pioneering research in cell and gene therapy, contributing to SDG 3 through innovative healthcare solutions for regional and global health challenges.</p>
+        <a href="https://centers.ju.edu.jo/en/ctc" class="health-card-link">Visit CTC →</a>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--ink-light);margin-top:1rem">QS Indicators: HW2 (Health Provision) · HW3 (Health &amp; Wellbeing Support) · SDG 3</p>
+  </div>
+</section>
+
+<!-- ── §7 Research Centres ────────────────────────────────────── -->
+<section id="research" class="section">
+  <div class="container">
+    <span class="section-label">§7 — Research Centres</span>
+    <h2 class="section-title">Sustainability <span>Research</span></h2>
+    <p class="section-intro">Seven dedicated research centres advance UJ's contributions to the SDGs through applied and interdisciplinary research.</p>
+    <div class="divider"></div>
+
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-card-name">Water, Energy &amp; Environment Center (WEEC)</div>
+        <p class="research-card-desc">Research on water security, renewable energy systems, and environmental management. Primary centre for UJ's SDG 6, SDG 7, and SDG 13 contributions.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#26BDE2">SDG 6</span>
+          <span class="research-sdg-tag" style="background:#FCC30B;color:#333">SDG 7</span>
+          <span class="research-sdg-tag" style="background:#3F7E44">SDG 13</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Cell Therapy Center (CTC)</div>
+        <p class="research-card-desc">Biomedical research in cell and gene therapy. Contributing to SDG 3 through innovative healthcare solutions.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#4C9F38">SDG 3</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Public Health Institute (PHI)</div>
+        <p class="research-card-desc">Applied research on community health, epidemiology, and public health policy in Jordan and the Arab region.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#4C9F38">SDG 3</span>
+          <span class="research-sdg-tag" style="background:#DDA63A">SDG 2</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Hamdi Mango Center for Scientific Research</div>
+        <p class="research-card-desc">Multidisciplinary research supporting UJ's scientific output across natural sciences, engineering, and applied research fields.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#FD6925">SDG 9</span>
+          <span class="research-sdg-tag" style="background:#3F7E44">SDG 13</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Infectious Disease &amp; Vaccine Center (IDVC)</div>
+        <p class="research-card-desc">Research and applied work on vaccines, infectious disease prevention, and pandemic preparedness at national and regional scale.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#4C9F38">SDG 3</span>
+          <span class="research-sdg-tag" style="background:#00689D">SDG 16</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Center for Women's Studies (WSC)</div>
+        <p class="research-card-desc">Research on gender equality, women's rights, feminist theory, and social equity. Key contributor to SDG 5 evidence and EDI strategy.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#FF3A21">SDG 5</span>
+          <span class="research-sdg-tag" style="background:#DD1367">SDG 10</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-card-name">Nanotechnology Center</div>
+        <p class="research-card-desc">Applied nanotechnology research with relevance to clean energy, water treatment, and advanced materials for sustainable applications.</p>
+        <div class="research-card-sdg">
+          <span class="research-sdg-tag" style="background:#FCC30B;color:#333">SDG 7</span>
+          <span class="research-sdg-tag" style="background:#FD6925">SDG 9</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--ink-light);margin-top:1.25rem">QS Indicators: EE3 (Environmental Education) · EE6 (Research in Sustainability) · SDG alignment indicators</p>
+  </div>
+</section>
+
+<!-- ── §8 Campus Initiatives ─────────────────────────────────── -->
+<section id="campus" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§8 — Campus Operations</span>
+    <h2 class="section-title">Campus <span>Sustainability</span></h2>
+    <p class="section-intro">UJ's campus is a living laboratory for sustainable operations, guided by the GHG Protocol and our 2030 environmental targets.</p>
+    <div class="divider"></div>
+
+    <div class="campus-layout">
+      <ul class="campus-initiatives">
+        <li class="campus-initiative">
+          <div class="campus-init-icon">☀️</div>
+          <div>
+            <div class="campus-init-title">Solar Energy — 16 MW</div>
+            <p class="campus-init-text">16 MW photovoltaic solar installation commissioned 2022. Net-metering arrangement with the national grid. 100% of campus energy from renewables. Annual generation: [X,XXX,XXX kWh — insert from operations].</p>
+          </div>
+        </li>
+        <li class="campus-initiative">
+          <div class="campus-init-icon">💡</div>
+          <div>
+            <div class="campus-init-title">LED Lighting &amp; Smart Systems</div>
+            <p class="campus-init-text">LED lighting programme across campus buildings. Smart building management systems for HVAC optimisation. Electrification of heating and cooling systems.</p>
+          </div>
+        </li>
+        <li class="campus-initiative">
+          <div class="campus-init-icon">💧</div>
+          <div>
+            <div class="campus-init-title">Smart Water Management</div>
+            <p class="campus-init-text">Smart irrigation systems across campus grounds. Water-saving fixtures in all facilities. Annual water consumption: [X,XXX m³ — insert from operations]. Water Management Policy in force.</p>
+          </div>
+        </li>
+        <li class="campus-initiative">
+          <div class="campus-init-icon">♻️</div>
+          <div>
+            <div class="campus-init-title">Waste Minimisation &amp; Recycling</div>
+            <p class="campus-init-text">On-campus recycling centres. Waste minimisation campaigns. Current diversion rate: [XX% — insert from operations]. Waste Management Policy aligned with SDG 11 and SDG 12.</p>
+          </div>
+        </li>
+        <li class="campus-initiative">
+          <div class="campus-init-icon">🌳</div>
+          <div>
+            <div class="campus-init-title">Green Space &amp; Biodiversity</div>
+            <p class="campus-init-text">451,455 m² of green area across the campus — 34.5% of total campus area. 152,635 trees and 151,749 m² of grass. Biodiversity Sustainability Policy published and in force.</p>
+          </div>
+        </li>
+        <li class="campus-initiative">
+          <div class="campus-init-icon">🏗️</div>
+          <div>
+            <div class="campus-init-title">Green Building Renovations</div>
+            <p class="campus-init-text">Building insulation upgrades. Green renovation programme for older campus facilities. Sustainable design criteria for all new construction.</p>
+          </div>
+        </li>
+      </ul>
+
+        <div class="env-kpi-box">
+          <div class="env-kpi-title">Environmental KPIs — 2024</div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Scope 1 Emissions (Direct)</span>
+            <div>
+              <span class="env-kpi-value">5,796 tCO₂e</span>
+              <span class="env-kpi-sub">↑ from 3,877 tCO₂e in 2019</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Scope 2 Emissions (Electricity)</span>
+            <div>
+              <span class="env-kpi-value">0 tCO₂e</span>
+              <span class="env-kpi-sub">↓ from 8,381 tCO₂e — 100% solar</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Total Scope 1+2</span>
+            <div>
+              <span class="env-kpi-value">5,796 tCO₂e</span>
+              <span class="env-kpi-sub">↓ 52.7% from 12,258 tCO₂e baseline</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Scope 3 Emissions</span>
+            <div>
+              <span class="env-kpi-value">7,567 tCO₂e</span>
+              <span class="env-kpi-sub">First measurement — 2024</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Renewable Energy</span>
+            <div>
+              <span class="env-kpi-value">100%</span>
+              <span class="env-kpi-sub">16 MW solar — Scope 2 = zero</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Progress toward 2030 Target</span>
+            <div>
+              <span class="env-kpi-value">52.7%</span>
+              <span class="env-kpi-sub">Target: 70% reduction by 2030</span>
+            </div>
+          </div>
+          <div class="env-kpi-row">
+            <span class="env-kpi-label">Campus Area (Total)</span>
+            <div>
+              <span class="env-kpi-value">1,310,000 m²</span>
+              <span class="env-kpi-sub">2 campuses · 125 buildings</span>
+            </div>
+          </div>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.3);margin-top:1rem">Source: GHG Inventory Report 2024 · <a href="/Documents/JU%20GHG%20Inventory%20Report%20(2024).pdf" style="color:rgba(201,168,76,.5)">Download Report →</a></p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §9 Governance ──────────────────────────────────────────── -->
+<section id="governance" class="section">
+  <div class="container">
+    <span class="section-label">§9 — Governance</span>
+    <h2 class="section-title">Sustainability <span>Governance</span></h2>
+    <p class="section-intro">A dedicated committee, named coordinator, and a formally established Sustainability Office ensure that sustainability is governed at the highest institutional level.</p>
+    <div class="divider"></div>
+
+    <div class="committee-table-wrap">
+      <table class="committee-table">
+        <thead>
+          <tr><th>Name</th><th>Position / Unit</th><th>Committee Role</th></tr>
+        </thead>
+        <tbody>
+          <tr class="chair">
+            <td>Prof. Dr. Faleh Al-Sawaeer</td>
+            <td>VP for Global Rankings &amp; International Accreditation</td>
+            <td>Chairperson</td>
+          </tr>
+          <tr><td>Prof. Dr. Abdelsalam Qaraoush</td><td>School of Science</td><td>Member</td></tr>
+          <tr><td>Dr. Osama Al-Ayyadi</td><td>School of Engineering</td><td>Member</td></tr>
+          <tr><td>Dr. Hossam Abu Hajar</td><td>School of Engineering</td><td>Member</td></tr>
+          <tr><td>Dr. Ghada Kassab</td><td>School of Engineering</td><td>Member</td></tr>
+          <tr><td>Dr. Faihaa Ashbili</td><td>School of Agriculture</td><td>Member</td></tr>
+          <tr><td>Dr. Michel Rahbeh</td><td>School of Agriculture</td><td>Member</td></tr>
+          <tr><td>Dr. Rima Al-Hasan</td><td>School of Business</td><td>Member</td></tr>
+          <tr><td>Dr. Shira Al-Muhasnah</td><td>School of Political Science &amp; International Studies</td><td>Member</td></tr>
+          <tr><td>Dr. Amal Awawdeh</td><td>Center for Women's Studies</td><td>Member</td></tr>
+          <tr><td>Dr. Hadeel Bashmaf</td><td>Center for Women's Studies</td><td>Member</td></tr>
+          <tr><td>Dr. Maha Halalsheh</td><td>Water, Energy &amp; Environment Center</td><td>Member</td></tr>
+          <tr><td>Eng. Mohammad Al-Arabiyat</td><td>Engineering Department</td><td>Member</td></tr>
+          <tr><td>Ms. Nujoud Al-Debei</td><td>Director, Global Rankings &amp; International Accreditation</td><td>Member</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.78rem;color:var(--ink-light);margin-top:.5rem">★ Chairperson &nbsp;·&nbsp; Committee established under Article of University Council. QS Indicator: GG3</p>
+
+    <div class="office-box">
+      <div class="office-box-title">Sustainability Office — Established March 2025</div>
+      <div class="office-function">
+        <div class="office-function-name">Strategic Planning &amp; Guidance</div>
+        <p class="office-function-text">Evaluating current performance, aligning with global standards, setting measurable goals and monitoring progress.</p>
+      </div>
+      <div class="office-function">
+        <div class="office-function-name">Coordination &amp; Follow-up</div>
+        <p class="office-function-text">Centralised hub for all sustainability projects. Maintaining a comprehensive database of sustainability practices.</p>
+      </div>
+      <div class="office-function">
+        <div class="office-function-name">Campus Engagement</div>
+        <p class="office-function-text">Leveraging contributions from all faculties, departments, and student clubs. Supporting sustainability research and education.</p>
+      </div>
+      <div class="office-function">
+        <div class="office-function-name">Training &amp; Capacity Building</div>
+        <p class="office-function-text">Mandatory annual training on environmental and social sustainability for all staff members.</p>
+      </div>
+      <div class="office-function">
+        <div class="office-function-name">Partnerships &amp; Impact</div>
+        <p class="office-function-text">Collaboration with government and private sector partners. Supporting applied research and attracting funding.</p>
+      </div>
+      <div class="office-function">
+        <div class="office-function-name">Ethics, Diversity &amp; Inclusion</div>
+        <p class="office-function-text">Advising on DEI policies, programmes, and training. Overseeing ethical matters across the institution.</p>
+      </div>
+      <div style="grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;margin-top:.5rem">
+        <span style="font-size:.8rem;color:rgba(255,255,255,.5)">Contact: </span>
+        <a href="/cdn-cgi/l/email-protection#ec99869e83ac8699c2898899c28683" style="color:var(--gold);font-size:.85rem;font-weight:600"><span class="__cf_email__" data-cfemail="a6d3ccd4c9e6ccd388c3c2d388ccc9">[email&#160;protected]</span></a>
+        &nbsp;·&nbsp;
+        <a href="https://offices.ju.edu.jo/en/gco/pages/Sustainability.aspx" style="color:rgba(201,168,76,.7);font-size:.82rem">Office webpage →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §10 Policies ───────────────────────────────────────────── -->
+<section id="policies" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§10 — Policies</span>
+    <h2 class="section-title">Sustainability <span>Policies</span></h2>
+    <p class="section-intro">Fourteen sustainability policies embed principles across every operational area. All are publicly available as downloadable PDFs.</p>
+    <div class="divider"></div>
+
+    <div class="policies-grid">
+      <div>
+        <div class="policy-group-title policy-group-title--env">🌿 Environmental Policies</div>
+        <ul class="policy-link-list" style="list-style:none">
+          <li class="policy-item"><span class="policy-dot policy-dot--env"></span><div class="policy-item-name"><a href="/Documents/University%20Waste%20Management%20Policy.pdf">Waste Management Policy</a><span class="policy-item-sdg">SDG 11 · SDG 12</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--env"></span><div class="policy-item-name"><a href="/Documents/University%20Water%20Management%20Policy.pdf">Water Management Policy</a><span class="policy-item-sdg">SDG 6</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--env"></span><div class="policy-item-name"><a href="/Documents/University%20Biodiversity%20Sustainability%20Policy.pdf">Biodiversity Sustainability Policy</a><span class="policy-item-sdg">SDG 15</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--env"></span><div class="policy-item-name"><a href="/Documents/University%20Sustainability%20Procurement%20Policy.pdf">Sustainable Procurement Policy</a><span class="policy-item-sdg">SDG 8 · SDG 12</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--env"></span><div class="policy-item-name"><a href="/Documents/University%20Sustainability%20Investment%20Policy.pdf">Sustainability Investment Policy</a><span class="policy-item-sdg">SDG 12 · ESG</span></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="policy-group-title policy-group-title--soc">👥 Social Policies</div>
+        <ul class="policy-link-list" style="list-style:none">
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Diversity,%20Equity,%20and%20Inclusion%20(DEI)%20Policy.pdf">Diversity, Equity &amp; Inclusion Policy</a><span class="policy-item-sdg">SDG 5 · SDG 10</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Persons%20with%20Disabilities%20Policy.pdf">Persons with Disabilities Policy</a><span class="policy-item-sdg">SDG 10</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Human%20Resources%20Sustainability%20Policy.pdf">HR Sustainability Policy</a><span class="policy-item-sdg">SDG 5 · SDG 8 · SDG 10</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Anti-Discrimination%20and%20Anti-Harassment%20Policy.pdf">Anti-Discrimination &amp; Anti-Harassment Policy</a><span class="policy-item-sdg">SDG 5 · SDG 16</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Student%20Union%20Sustainability%20Policy.pdf">Student Union Sustainability Policy</a><span class="policy-item-sdg">SDG 4 · SDG 16</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--soc"></span><div class="policy-item-name"><a href="/Documents/University%20Alumni%20Association%20Sustainability%20Policy.pdf">Alumni Association Sustainability Policy</a><span class="policy-item-sdg">SDG 17</span></div></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="policy-group-title policy-group-title--gov">🏛️ Governance Policies</div>
+        <ul class="policy-link-list" style="list-style:none">
+          <li class="policy-item"><span class="policy-dot policy-dot--gov"></span><div class="policy-item-name"><a href="/Documents/University%20Education%20for%20Sustainability%20Policy.pdf">Education for Sustainability Policy</a><span class="policy-item-sdg">SDG 4 · SDG 13</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--gov"></span><div class="policy-item-name"><a href="/Documents/University%20Sustainability%20Research%20Policy.pdf">Sustainability Research Policy</a><span class="policy-item-sdg">SDG 9 · SDG 17</span></div></li>
+          <li class="policy-item"><span class="policy-dot policy-dot--gov"></span><div class="policy-item-name"><a href="/Documents/University%20Anti-Bribery%20and%20Corruption%20Policy.pdf">Anti-Bribery &amp; Corruption Policy</a><span class="policy-item-sdg">ESG-G · SDG 16</span></div></li>
+        </ul>
+        <div style="background:var(--gold-light);border:1px solid var(--gold);border-radius:6px;padding:1rem;margin-top:1rem">
+          <p style="font-size:.78rem;color:var(--ink-mid);line-height:1.5">All 14 policies are publicly available as PDF documents hosted at <strong>www.ju.edu.jo</strong>. Click any policy name to download directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §11 Get Involved ───────────────────────────────────────── -->
+<section id="get-involved" class="section">
+  <div class="container">
+    <span class="section-label">§11 — Get Involved</span>
+    <h2 class="section-title">Join the <span>Movement</span></h2>
+    <p class="section-intro">Students, faculty, staff, and alumni are invited to contribute to UJ's sustainability mission through clubs, research, volunteering, and community action.</p>
+    <div class="divider"></div>
+
+    <div class="involve-grid">
+      <div class="involve-card">
+        <div class="involve-card-icon">🌍</div>
+        <div class="involve-card-title">Student Sustainability Society</div>
+        <p class="involve-card-text">Join the student-led society focused on environmental action, SDG awareness, and campus sustainability projects.</p>
+        <a href="https://offices.ju.edu.jo/en/gco/sustainabledevelopment/Forms/All_forms.aspx" class="involve-card-link">Join the Society →</a>
+      </div>
+      <div class="involve-card">
+        <div class="involve-card-icon">🔬</div>
+        <div class="involve-card-title">Faculty Research</div>
+        <p class="involve-card-text">Conduct sustainability-focused research through UJ's seven research centres and the Deanship of Scientific Research.</p>
+        <a href="https://research.ju.edu.jo/" class="involve-card-link">Research Portal →</a>
+      </div>
+      <div class="involve-card">
+        <div class="involve-card-icon">🤝</div>
+        <div class="involve-card-title">Community Volunteering</div>
+        <p class="involve-card-text">Participate in community clean-up campaigns, outreach events, and social impact programmes organised by the LCNDC.</p>
+        <a href="https://lcndc.ju.edu.jo/" class="involve-card-link">LCNDC →</a>
+      </div>
+      <div class="involve-card">
+        <div class="involve-card-icon">🎓</div>
+        <div class="involve-card-title">Alumni Engagement</div>
+        <p class="involve-card-text">Alumni can contribute to sustainability through mentoring, partnerships, and the Alumni Association Sustainability Programme.</p>
+        <a href="#" class="involve-card-link">Alumni Network →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── §12 Reports, News & Rankings ──────────────────────────── -->
+<section id="reports" class="section section--alt">
+  <div class="container">
+    <span class="section-label">§12 — Reports &amp; Resources</span>
+    <h2 class="section-title">Reports <span>&amp; Resources</span></h2>
+    <p class="section-intro">Access UJ's sustainability reports, policies, and data documents. All are hosted at stable public URLs.</p>
+    <div class="divider"></div>
+
+    <div class="reports-layout">
+      <div>
+        <div class="report-item">
+          <div class="report-icon">GHG<br>2024</div>
+          <div>
+            <div class="report-name">GHG Inventory Report 2024</div>
+            <p class="report-desc">Scope 1 and Scope 2 greenhouse gas emissions inventory. Prepared in accordance with the GHG Protocol Corporate Standard.</p>
+            <a href="/Documents/JU%20GHG%20Inventory%20Report%20(2024).pdf" class="report-link">Download PDF →</a>
+          </div>
+        </div>
+
+        <div class="report-item">
+          <div class="report-icon">SDG<br>STR</div>
+          <div>
+            <div class="report-name">Sustainability Strategy 2025</div>
+            <p class="report-desc">UJ's full sustainability strategy and action plans, including 2030 and 2050 targets across all SDG dimensions.</p>
+            <a href="/Documents/University%20of%20Jordan%20Sustainability%20Strategy%20and%20Action%20Plans%202025.pdf" class="report-link">Download PDF →</a>
+          </div>
+        </div>
+
+        <div class="report-item">
+          <div class="report-icon report-icon--draft" style="font-size:.65rem;line-height:1.2">SDG<br>RPT</div>
+          <div>
+            <div class="report-name">UJ SDG Report — Coming 2025/26</div>
+            <p class="report-desc">Annual sustainability report structured around the UN SDGs. Will cover research, education, operations, and community engagement.</p>
+            <span class="report-link report-link--draft">In preparation — Academic Year 2025/26</span>
+          </div>
+        </div>
+
+        <div class="report-item">
+          <div class="report-icon report-icon--draft" style="font-size:.65rem;line-height:1.2">ANN<br>RPT</div>
+          <div>
+            <div class="report-name">UJ Annual Report (Arabic)</div>
+            <p class="report-desc">Institutional annual report covering academic, financial, and operational performance. Available via the UJ main website.</p>
+            <a href="https://www.ju.edu.jo" class="report-link">Visit UJ Website →</a>
+          </div>
+        </div>
+
+        <div class="report-item">
+          <div class="report-icon" style="background:var(--green)">POL<br>REG</div>
+          <div>
+            <div class="report-name">Policy Register — All 14 Policies</div>
+            <p class="report-desc">Complete set of UJ sustainability policies, organised by theme (Environmental / Social / Governance).</p>
+            <a href="#policies" class="report-link">View Policies ↑</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="rankings-box">
+          <div class="rankings-title">QS Sustainability Rankings</div>
+          <div class="ranking-row">
+            <span class="ranking-name">QS Sustainability 2025</span>
+            <div>
+              <span class="ranking-value">#508</span>
+              <span class="ranking-trend">Global</span>
+            </div>
+          </div>
+          <div class="ranking-row">
+            <span class="ranking-name">Arab Region</span>
+            <div>
+              <span class="ranking-value">#11</span>
+              <span class="ranking-trend">Regional target: Top 5</span>
+            </div>
+          </div>
+          <div class="ranking-row">
+            <span class="ranking-name">Environmental Score</span>
+            <div>
+              <span class="ranking-value">[XX]</span>
+              <span class="ranking-trend">Insert from QS Hub</span>
+            </div>
+          </div>
+          <div class="ranking-row">
+            <span class="ranking-name">Social Score</span>
+            <div>
+              <span class="ranking-value">[XX]</span>
+              <span class="ranking-trend">Insert from QS Hub</span>
+            </div>
+          </div>
+          <div class="ranking-row">
+            <span class="ranking-name">Governance Score</span>
+            <div>
+              <span class="ranking-value">[XX]</span>
+              <span class="ranking-trend">Insert from QS Hub</span>
+            </div>
+          </div>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.25);margin-top:1rem;line-height:1.5">QS World University Rankings: Sustainability evaluates 1,700+ universities across 52 indicators. Source: QS Quacquarelli Symonds, 2025.</p>
+        </div>
+
+        <div style="background:var(--uj-red-light);border:1px solid rgba(139,26,26,.2);border-radius:8px;padding:1.5rem;margin-top:1.25rem">
+          <div class="section-label" style="color:var(--uj-red)">Achievements &amp; Recognition</div>
+          <ul style="list-style:none;font-size:.83rem;color:var(--ink-mid);line-height:1.7">
+            <li>🏆 <a href="https://news.ju.edu.jo/Lists/News/Disp_FormNews1.aspx?ID=709">Sustainability achievements — UJ News</a></li>
+            <li>📢 <a href="https://business.ju.edu.jo/ar/Arabic/lists/acheivements/School_Disp_Acheivements.aspx?id=147">Conferences &amp; workshops</a></li>
+            <li>🌱 GHG Inventory Report 2024 published</li>
+            <li>✅ Sustainability Office established March 2025</li>
+            <li>📋 14 sustainability policies published</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact Footer ─────────────────────────────────────────── -->
+<footer id="contact-footer">
+  <div class="container">
+    <div class="contact-title">Sustainability Office</div>
+    <p class="contact-sub">The University of Jordan · Aljubeiha, Amman, Jordan</p>
+    <a href="/cdn-cgi/l/email-protection#36435c4459765c4318535243185c59" class="contact-link">✉ <span class="__cf_email__" data-cfemail="add8c7dfc2edc7d883c8c9d883c7c2">[email&#160;protected]</span></a>
+    <a href="https://offices.ju.edu.jo/en/gco/pages/Sustainability.aspx" class="contact-link">🏢 Office Page</a>
+    <a href="https://eservices.ju.edu.jo/complaintsys/login.aspx" class="contact-link">💬 Share Feedback</a>
+    <p style="margin-top:1.5rem;font-size:.72rem;color:rgba(255,255,255,.3)">© 2025 University of Jordan · All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- ── JavaScript ─────────────────────────────────────────────── -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── SDG Grid ───────────────────────────────────────────────────
+const SDG_COLORS = {
+  1:"#E5243B",2:"#DDA63A",3:"#4C9F38",4:"#C5192D",5:"#FF3A21",
+  6:"#26BDE2",7:"#FCC30B",8:"#A21942",9:"#FD6925",10:"#DD1367",
+  11:"#FD9D24",12:"#BF8B2E",13:"#3F7E44",14:"#0A97D9",15:"#56C02B",
+  16:"#00689D",17:"#19486A"
+};
+const grid = document.getElementById('sdg-grid');
+if (grid) {
+  for (let i = 1; i <= 17; i++) {
+    const pill = document.createElement('div');
+    pill.className = 'sdg-pill';
+    pill.style.background = SDG_COLORS[i];
+    pill.textContent = i;
+    pill.title = `SDG ${i}`;
+    grid.appendChild(pill);
+  }
+}
+
+// ── Scroll Animation ───────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate stat bars
+      e.target.querySelectorAll('[data-target]').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.target; }, 200);
+      });
+      // Animate gender bars
+      e.target.querySelectorAll('.gender-bar-female').forEach(bar => {
+        const t = bar.dataset.target;
+        if (t) setTimeout(() => { bar.style.width = t; }, 200);
+      });
+      e.target.querySelectorAll('.gender-bar-male').forEach(bar => {
+        const t = bar.dataset.target;
+        if (t) setTimeout(() => { bar.style.width = t; }, 200);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(s => {
+  s.classList.add('animate-in');
+  observer.observe(s);
+});
+
+// ── Active Nav ───────────────�
